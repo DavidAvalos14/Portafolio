@@ -1,4 +1,5 @@
 import './Home.css'
+import profilePhoto from '../assets/FotoPerfil.jpeg'
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/DavidAvalos14', icon: 'fa-brands fa-github' },
@@ -19,7 +20,7 @@ function Home() {
           </div>
 
           <div className="profile-content">
-            <div className="profile-photo"><img src="/assets/img/FotoPerfil.jpeg" alt="Angel David Avalos Carrillo" /><span>ANGEL DAVID / ITL</span></div>
+            <div className="profile-photo"><img src={profilePhoto} alt="Angel David Avalos Carrillo" /><span>ANGEL DAVID / ITL</span></div>
             <div className="profile-details">
               <div className="profile-table-heading"><span>PLAYER INFORMATION</span><span>DETAILS</span></div>
               <dl className="profile-table">

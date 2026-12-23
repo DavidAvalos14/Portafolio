@@ -2,6 +2,8 @@
 
 Portafolio desarrollado con React y Vite. Las imágenes, el CV y las páginas de detalle de proyectos están en `public/assets`.
 
+La foto usada en Home está en `src/assets/FotoPerfil.jpeg`; Vite genera una URL versionada para evitar que se muestre una versión anterior en caché. La copia en `public/assets/img` se conserva para enlaces de versiones anteriores.
+
 ## Desarrollo local
 
 Se requiere Node.js 20.19 o superior de la versión 20, o Node.js 22.12 o superior.
