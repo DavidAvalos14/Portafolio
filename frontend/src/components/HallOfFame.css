@@ -1,0 +1,24 @@
+.hall-section { padding: 82px 24px 96px; color: #23342b; background: #e7ece7; }
+.hall-wrap { width: min(1050px, 100%); margin: 0 auto; }
+.hall-label { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 20px; color: #627568; font: 600 12px/1.2 'Oswald', sans-serif; }
+.hall-heading { display: flex; justify-content: space-between; align-items: end; gap: 25px; padding-bottom: 22px; border-bottom: 1px solid #b2c2b4; }
+.hall-heading span { color: #a94339; font: 600 11px/1.2 'Oswald', sans-serif; }
+.hall-heading h2 { margin-top: 6px; font: 700 38px/1.2 'Oswald', sans-serif; text-transform: uppercase; }
+.hall-heading p { color: #5a6e60; font-size: 13px; }
+.hall-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 26px; padding-top: 36px; }
+.hall-plaque { display: flex; flex-direction: column; min-width: 0; padding: 38px 26px 26px; color: #f5e1c0; background-color: #493328; background-image: repeating-linear-gradient(5deg, transparent 0 3px, rgba(255, 255, 255, .018) 4px, transparent 5px 12px); border: 3px solid #8e6c4a; border-radius: 48% 48% 6px 6px / 7% 7% 6px 6px; box-shadow: inset 0 0 0 3px #30241e, 5px 6px 0 #c4d0c4; }
+.hall-photo { display: grid; place-items: center; width: min(100%, 360px); aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; background: #252925; border: 3px solid #b48c5e; }
+.hall-photo:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.hall-photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.hall-plaque-text { display: flex; flex-direction: column; flex: 1; padding-top: 20px; }
+.hall-plaque h3 { color: #ffdeb0; font: 700 24px/1.2 'DM Serif Display', serif; text-align: center; text-transform: uppercase; }
+.hall-rule { width: 68px; height: 2px; margin: 13px auto 16px; background: #c99f70; }
+.hall-plaque p { color: #f5e8d2; font-size: 14px; line-height: 1.7; }
+@media (max-width: 640px) {
+    .hall-section { padding: 55px 16px 65px; }
+    .hall-heading { align-items: start; flex-direction: column; gap: 10px; }
+    .hall-heading h2 { font-size: 31px; }
+    .hall-gallery { grid-template-columns: 1fr; gap: 22px; padding-top: 28px; }
+    .hall-plaque { padding: 34px 20px 24px; }
+    .hall-plaque h3 { font-size: 22px; }
+}
