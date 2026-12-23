@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: portfolio-vps-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -29,6 +33,7 @@ jobs:
 
             if ! git diff --quiet || ! git diff --cached --quiet; then
               echo "The VPS repository has local changes. Review them before deploying."
+              git status --short --untracked-files=no
               exit 1
             fi
 
@@ -36,4 +41,26 @@ jobs:
             git merge --ff-only origin/main
             npm ci --prefix frontend --include=dev
             npm run build --prefix frontend
-            echo "Built commit: $(git rev-parse --short HEAD)"
+
+            PUBLISH_ROOT=/var/www/html/portafolio-react
+            umask 022
+            mkdir -p "$PUBLISH_ROOT/releases"
+
+            if [ -e "$PUBLISH_ROOT/current" ] && [ ! -L "$PUBLISH_ROOT/current" ]; then
+              echo "The publication path already exists and is not a symlink."
+              exit 1
+            fi
+            if [ -L "$PUBLISH_ROOT/current" ]; then
+              case "$(readlink "$PUBLISH_ROOT/current")" in
+                "$PUBLISH_ROOT"/releases/*) ;;
+                *) echo "The publication symlink points outside the releases directory."; exit 1 ;;
+              esac
+            fi
+
+            RELEASE_DIR=$(mktemp -d "$PUBLISH_ROOT/releases/release-XXXXXXXX")
+            cp -a frontend/dist/. "$RELEASE_DIR/"
+            chmod -R a+rX "$RELEASE_DIR"
+            test -s "$RELEASE_DIR/index.html"
+            ln -s "$RELEASE_DIR" "$RELEASE_DIR-link"
+            mv -Tf "$RELEASE_DIR-link" "$PUBLISH_ROOT/current"
+            echo "Published commit: $(git rev-parse --short HEAD)"
