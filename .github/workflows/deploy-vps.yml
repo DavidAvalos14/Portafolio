@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Pull latest changes on VPS
+      - name: Update and build React on VPS
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.VPS_HOST }}
@@ -19,12 +19,21 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: 22
           script: |
-            cd ${{ secrets.VPS_APP_DIR }}
-            git fetch origin main
-            git reset --hard origin/main
-            DEPLOY_SHA=$(git rev-parse --short HEAD)
-            echo "Deploying commit: ${DEPLOY_SHA}"
+            set -eu
+            cd "${{ secrets.VPS_APP_DIR }}"
 
-            # Cache-busting for static assets in HTML files.
-            find . -type f -name "*.html" -exec sed -i -E \
-              "s#(assets/css/style\.css)(\?v=[^\"']*)?#\\1?v=${DEPLOY_SHA}#g; s#(assets/js/main\.js)(\?v=[^\"']*)?#\\1?v=${DEPLOY_SHA}#g; s#(\.\./js/main\.js)(\?v=[^\"']*)?#\\1?v=${DEPLOY_SHA}#g; s#(assets/docs/DavidAvalos_CV\.pdf)(\?v=[^\"']*)?#\\1?v=${DEPLOY_SHA}#g" {} +
+            if [ "$(git branch --show-current)" != "main" ]; then
+              echo "The VPS repository must be on the main branch."
+              exit 1
+            fi
+
+            if ! git diff --quiet || ! git diff --cached --quiet; then
+              echo "The VPS repository has local changes. Review them before deploying."
+              exit 1
+            fi
+
+            git fetch origin main
+            git merge --ff-only origin/main
+            npm ci --prefix frontend --include=dev
+            npm run build --prefix frontend
+            echo "Built commit: $(git rev-parse --short HEAD)"

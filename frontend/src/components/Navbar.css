@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap');
+
+.scoreboard-header {
+  --board-line: rgba(230, 219, 194, .35);
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 880px);
+  justify-content: center;
+  gap: 30px;
+  padding: 20px 56px 23px;
+  color: #f5f2e8;
+  background-color: #3b342d;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 2px, rgba(0, 0, 0, .08) 3px, transparent 5px 43px, rgba(229, 213, 185, .035) 44px 45px),
+    repeating-linear-gradient(90deg, #39342e 0 76px, #242621 78px 80px, #4a4034 82px 153px, #242621 155px 157px, #37352e 159px 234px, #242621 236px 238px);
+  border-bottom: 5px solid #25251f;
+  box-shadow: inset 0 3px rgba(255, 255, 255, .09), inset 0 -3px rgba(0, 0, 0, .25);
+}
+
+.scoreboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  align-self: center;
+  width: fit-content;
+}
+
+.scoreboard-monogram {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border: 2px solid #e8e4d7;
+  font: 700 24px/1 'Oswald', sans-serif;
+}
+
+.scoreboard-name {
+  font: 600 13px/1.3 'Oswald', sans-serif;
+}
+
+.scoreboard-nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--board-line);
+  border-left: 1px solid var(--board-line);
+}
+
+.inning {
+  display: grid;
+  grid-template-rows: 29px minmax(45px, auto);
+  min-width: 0;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: 'Oswald', sans-serif;
+  border-right: 1px solid var(--board-line);
+  border-bottom: 1px solid var(--board-line);
+  transition: background-color .2s ease;
+}
+
+.inning:hover, .inning:focus-visible {
+  background-color: rgba(245, 242, 232, .13);
+}
+
+.inning-number {
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid var(--board-line);
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.inning-title {
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .scoreboard-header {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px 24px 20px;
+  }
+
+  .scoreboard-monogram {
+    width: 37px;
+    height: 37px;
+    font-size: 19px;
+  }
+
+  .scoreboard-name {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 520px) {
+  .scoreboard-header {
+    padding-inline: 16px;
+  }
+
+  .scoreboard-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .inning {
+    grid-template-rows: 24px 38px;
+  }
+
+  .inning-number {
+    font-size: 16px;
+  }
+
+  .inning-title {
+    font-size: 12px;
+  }
+}
