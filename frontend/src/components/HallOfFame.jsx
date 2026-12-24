@@ -2,6 +2,16 @@ import './HallOfFame.css'
 
 const achievements = [
     {
+        title: 'HackaTEC Nacional 2026',
+        image: 'HackNac2026.jpeg',
+        description: 'First place at the national stage of HackaTEC 2026 in Puebla, as a member of Los Mecanimales. The team participated in the Emerging Technologies challenge with a cybersecurity telematics detection system for Volvo.',
+    },
+    {
+        title: 'HackaTEC Regional 2026',
+        image: 'HackReg2026.jpg',
+        description: 'Second place at the regional stage of HackaTEC 2026 in Ciudad Madero, Tamaulipas, as a member of Los Mecanimales in the Emerging Technologies challenge.',
+    },
+    {
         title: 'HackaTEC Nacional',
         image: 'HackTecNacional.jpeg',
         description: 'In the national round, held in Pachuca City, we repeated the achievement during an extended 48-hour competition. We developed the third-best proposal for CONABIO with our project “SIMBA,” which combined a Raspberry-based microcontroller system with a remote management platform based on NixOS Linux. As a result, we earned 3rd place nationally, marking one of the best experiences of my life.',
@@ -15,6 +25,11 @@ const achievements = [
         title: 'HackMTY 2025',
         image: 'HACKMTY2025.jpg',
         description: 'By the end of the year, we had participated in a total of four hackathons, each one more challenging and longer than the previous. Without a doubt, one of the most incredible experiences was HackMTY, the largest hackathon in Latin America, held at ITESM Monterrey Campus and sponsored by MLH and other companies. We participated in the Banorte Challenge; although we did not win a prize, the experience of spending an entire weekend at ITESM Monterrey was truly unforgettable.',
+    },
+    {
+        title: 'ICPC 2026',
+        image: 'ICPC2026.jpeg',
+        description: 'ICPC 2026 results for Instituto Tecnológico de la Laguna’s team, Discípulos de Ciseña Again.',
     },
     {
         title: 'ICPC 2025',
